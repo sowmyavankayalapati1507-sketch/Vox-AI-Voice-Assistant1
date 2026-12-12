@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vox AI - Voice Assistant</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='styles.css') }}">
+</head>
+
+<body>
+<div class="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">✦</div>
+            <span>Vox AI</span>
+        </div>
+
+        <button id="newChatButton" class="new-chat">
+            + New Chat
+        </button>
+
+        <div class="history">
+            <p class="side-heading">CONVERSATION HISTORY</p>
+
+            <div id="historyList">
+                <p class="history-empty">
+                    Your conversations appear here.
+                </p>
+            </div>
+        </div>
+
+        <div class="sidebar-footer">
+            <div class="profile-icon">V</div>
+            <div>
+                <strong>Vox Assistant</strong>
+                <small>Multilingual AI</small>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <h3>AI Voice Assistant</h3>
+                <small>Your multilingual AI companion</small>
+            </div>
+
+            <div class="online-status">
+                <span class="online-dot"></span>
+                Online
+            </div>
+        </header>
+
+        <section class="workspace">
+
+            <!-- Welcome -->
+            <div class="welcome-section" id="welcomeSection">
+                <div class="ai-logo">✦</div>
+
+                <h1>How can I help you today?</h1>
+
+                <p>
+                    Speak naturally. I'll understand your language
+                    and respond with my voice.
+                </p>
+            </div>
+
+            <!-- Transcript -->
+            <section class="transcript-panel">
+
+                <div class="transcript-header">
+                    <div>
+                        <h3>Conversation Transcript</h3>
+                        <small>Your speech and AI response</small>
+                    </div>
+
+                    <span class="transcript-label">
+                        VOICE SESSION
+                    </span>
+                </div>
+
+                <div id="conversation" class="conversation">
+
+                    <div id="emptyMessage" class="empty-message">
+                        <div class="empty-icon">✦</div>
+
+                        <h3>No conversation yet</h3>
+
+                        <p>
+                            Start speaking to see your transcript here.
+                        </p>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Voice panel -->
+            <section class="voice-panel">
+
+                <div class="voice-status">
+                    <span class="status-dot"></span>
+                    <span id="statusText">Ready to listen</span>
+                </div>
+
+                <div class="waveform" id="waveform">
+                    <span></span><span></span><span></span>
+                    <span></span><span></span><span></span>
+                    <span></span><span></span><span></span>
+                    <span></span><span></span><span></span>
+                    <span></span>
+                </div>
+
+                <button id="micButton" class="mic-button"
+                        type="button">
+                    🎙
+                </button>
+
+                <p id="instruction">
+                    Click microphone to start speaking
+                </p>
+
+                <div class="language-tags">
+                    <span>Telugu</span>
+                    <span>English (India)</span>
+                    <span>Hindi</span>
+                    <span>Auto Detect</span>
+                </div>
+
+                <audio id="audioPlayer" controls></audio>
+
+            </section>
+
+        </section>
+
+        <footer class="app-footer">
+            Powered by Qwen AI · Whisper Large V3 · Edge TTS
+        </footer>
+
+    </main>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
